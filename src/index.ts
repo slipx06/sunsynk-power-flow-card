@@ -868,7 +868,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 
 		const generatorActiveStates = (
 			config.generator?.active_states ?? ['generator', '1']
-		).map((s) => s.toLowerCase());
+		).map((s) => String(s).toLowerCase());
 		const generatorActive = config.entities?.generator_status
 			? generatorActiveStates.includes(stateGeneratorStatus.state.toLowerCase())
 			: false;
