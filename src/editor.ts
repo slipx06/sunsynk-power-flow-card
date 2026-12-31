@@ -135,6 +135,7 @@ export class SunSynkCardEditor
 			'Aux elements on the card will be greyed out if aux power is 0.',
 		aux_colour: 'Primary colour for Aux flow.',
 		aux_off_colour: 'Colour used when Aux path is off/idle.',
+		idle_colour: 'Colour used when the battery power is 0.',
 		show_daily_aux: 'Display daily Aux energy beneath the Aux section.',
 		decimal_places: 'Number of decimal places for power values (0-3).',
 		decimal_places_energy: 'Number of decimal places for energy values (0-3).',
@@ -471,11 +472,11 @@ export class SunSynkCardEditor
 		);
 		copy.battery = this._convertSectionColours(
 			c.battery as Record<string, unknown>,
-			['colour', 'charge_colour'],
+			['colour', 'charge_colour', 'idle_colour'],
 		);
 		copy.battery2 = this._convertSectionColours(
 			c.battery2 as Record<string, unknown>,
-			['colour', 'charge_colour'],
+			['colour', 'charge_colour', 'idle_colour'],
 		);
 		copy.load = this._convertSectionColours(c.load as Record<string, unknown>, [
 			'colour',
@@ -790,6 +791,10 @@ export class SunSynkCardEditor
 															selector: { color_rgb: {} },
 														},
 														{
+															name: 'idle_colour',
+															selector: { color_rgb: {} },
+														},
+														{
 															name: 'dynamic_colour',
 															selector: { boolean: {} },
 														},
@@ -898,6 +903,10 @@ export class SunSynkCardEditor
 																	},
 																	{
 																		name: 'charge_colour',
+																		selector: { color_rgb: {} },
+																	},
+																	{
+																		name: 'idle_colour',
 																		selector: { color_rgb: {} },
 																	},
 																	{
@@ -2003,7 +2012,7 @@ export class SunSynkCardEditor
 			case 'three_phase': {
 				const on = Boolean(
 					cfg?.inverter &&
-						(cfg.inverter as Record<string, unknown>).three_phase,
+					(cfg.inverter as Record<string, unknown>).three_phase,
 				);
 				const v = on ? '3P' : '1P';
 				return `${base} (${v})`;

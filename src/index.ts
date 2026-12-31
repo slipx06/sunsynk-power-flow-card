@@ -870,9 +870,15 @@ export class SunsynkPowerFlowCard extends LitElement {
 		const batteryChargeColour = this.colourConvert(
 			config.battery?.charge_colour || batteryColourConfig,
 		);
+		const batteryIdleColour = this.colourConvert(
+			config.battery?.idle_colour || batteryColourConfig,
+		);
 		const battery2ColourConfig = this.colourConvert(config.battery2?.colour);
 		const battery2ChargeColour = this.colourConvert(
 			config.battery2?.charge_colour || battery2ColourConfig,
+		);
+		const battery2IdleColour = this.colourConvert(
+			config.battery2?.idle_colour || battery2ColourConfig,
 		);
 		const batteryShowDaily = config.battery?.show_daily;
 
@@ -1585,6 +1591,8 @@ export class SunsynkPowerFlowCard extends LitElement {
 				: batteryPower < 0 && !isFloating
 		) {
 			batteryColour = batteryChargeColour;
+		} else if (batteryPower === 0) {
+			batteryColour = batteryIdleColour;
 		} else {
 			batteryColour = batteryColourConfig;
 		}
@@ -1596,6 +1604,8 @@ export class SunsynkPowerFlowCard extends LitElement {
 				: battery2Power < 0 && !isFloating2
 		) {
 			battery2Colour = battery2ChargeColour;
+		} else if (battery2Power === 0) {
+			battery2Colour = battery2IdleColour;
 		} else {
 			battery2Colour = battery2ColourConfig;
 		}

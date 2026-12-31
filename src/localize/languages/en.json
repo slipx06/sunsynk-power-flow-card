@@ -160,6 +160,7 @@
     "grid_name": "Grid Name",
     "colour": "Colour",
     "charge_colour": "Charge Colour",
+    "idle_colour": "Idle Colour",
     "linear_gradient": "Linear Gradient",
     "animate": "Animate Linear Gradient",
     "aux_colour": "Colour",
