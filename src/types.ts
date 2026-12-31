@@ -398,6 +398,7 @@ export interface DataDto {
 	load2Colour;
 	batteryColour;
 	battery2Colour;
+	batteryTotalColour;
 	gridColour;
 	isFloating;
 	isFloating2;

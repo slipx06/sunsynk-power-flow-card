@@ -135,7 +135,6 @@ export class SunSynkCardEditor
 			'Aux elements on the card will be greyed out if aux power is 0.',
 		aux_colour: 'Primary colour for Aux flow.',
 		aux_off_colour: 'Colour used when Aux path is off/idle.',
-		idle_colour: 'Colour used when the battery power is 0.',
 		show_daily_aux: 'Display daily Aux energy beneath the Aux section.',
 		decimal_places: 'Number of decimal places for power values (0-3).',
 		decimal_places_energy: 'Number of decimal places for energy values (0-3).',
@@ -244,6 +243,9 @@ export class SunSynkCardEditor
 		// Must come before the generic *_colour rule; match both 'dynamic_colour' and '*_dynamic_colour'
 		if (SunSynkCardEditor.PATTERN_DYNAMIC_COLOUR.test(name))
 			return 'Change colour dynamically based on power level.';
+		// Must come before the generic *_colour rule
+		if (name === 'idle_colour')
+			return 'Colour used when the battery power is 0.';
 		if (SunSynkCardEditor.PATTERN_ANY_COLOUR.test(name))
 			return 'Primary colour for this element.';
 		if (SunSynkCardEditor.PATTERN_OFF_COLOUR.test(name))

@@ -21,6 +21,7 @@ export const renderBatteryElements = (
 		batteryCount,
 		batteryColour,
 		battery2Colour,
+		batteryTotalColour,
 		largeFont,
 		decimalPlaces,
 		batteryPower,
@@ -58,7 +59,9 @@ export const renderBatteryElements = (
 					ry="4.5"
 					fill="none"
 					stroke="${
-						config.battery.dynamic_colour ? data.flowBatColour : batteryColour
+						config.battery.dynamic_colour
+							? data.flowBatColour
+							: batteryTotalColour
 					}"
 					pointer-events="all"
 					class="${data.compactMode ? '' : ''}"
@@ -69,7 +72,7 @@ export const renderBatteryElements = (
 					282,
 					true,
 					`${largeFont !== true ? 'st14' : 'st4'} st8`,
-					batteryColour,
+					batteryTotalColour,
 					auto_scale
 						? `${Utils.convertValue(data.batteryPowerTotal, decimalPlaces) || 0}`
 						: `${Utils.toNum(data.batteryPowerTotal || 0, 0)} ${UnitOfPower.WATT}`,
@@ -1146,7 +1149,9 @@ export const renderBatteryElements = (
 							: 'M 279 280 L 96 280 Q 86 280 86 290 L 86 297'
 						: 'M 155 280 L 96 280 Q 86 280 86 290 L 86 297',
 					true,
-					config.battery.dynamic_colour ? data.flowBatColour : batteryColour,
+					config.battery.dynamic_colour
+						? data.flowBatColour
+						: batteryTotalColour,
 					data.batLineWidth,
 				)}
 				${renderCircle(
@@ -1157,7 +1162,7 @@ export const renderBatteryElements = (
 					),
 					data.batteryPowerTotal < 0 || data.batteryPowerTotal === 0
 						? 'transparent'
-						: batteryColour,
+						: batteryTotalColour,
 					data.durationCur['battery'],
 					'1;0',
 					'#bat-line',
@@ -1173,7 +1178,7 @@ export const renderBatteryElements = (
 						? 'transparent'
 						: config.battery.dynamic_colour
 							? data.flowBatColour
-							: batteryColour,
+							: batteryTotalColour,
 					data.durationCur['battery'],
 					'0;1',
 					'#bat-line',

@@ -30,7 +30,7 @@ export const renderLoadElements = (
 		loadColour,
 		flowColour,
 		solarColour,
-		batteryColour,
+		batteryTotalColour,
 		essentialPower,
 	} = data;
 
@@ -867,7 +867,7 @@ export const renderLoadElements = (
 									data.gridPercentage > 0
 										? data.gridColour
 										: data.batteryPercentage > 0
-											? batteryColour
+											? batteryTotalColour
 											: solarColour
 								}"
 							/>
@@ -877,20 +877,20 @@ export const renderLoadElements = (
 									data.gridPercentage > 0
 										? data.gridColour
 										: data.batteryPercentage > 0
-											? batteryColour
+											? batteryTotalColour
 											: solarColour
 								}"
 							/>
 							<stop
 								offset="${data.gridPercentage}%"
 								stop-color="${
-									data.batteryPercentage > 0 ? batteryColour : solarColour
+									data.batteryPercentage > 0 ? batteryTotalColour : solarColour
 								}"
 							/>
 							<stop
 								offset="${data.gridPercentage + data.batteryPercentage}%"
 								stop-color="${
-									data.batteryPercentage > 0 ? batteryColour : solarColour
+									data.batteryPercentage > 0 ? batteryTotalColour : solarColour
 								}"
 							/>
 							<stop

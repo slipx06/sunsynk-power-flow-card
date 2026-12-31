@@ -1610,6 +1610,22 @@ export class SunsynkPowerFlowCard extends LitElement {
 			battery2Colour = battery2ColourConfig;
 		}
 
+		// Shared battery path, load and inverter follow the combined battery power
+		let batteryTotalColour: string;
+		if (batteryCount !== 2) {
+			batteryTotalColour = batteryColour;
+		} else if (
+			config.battery.invert_flow === true
+				? batteryPowerTotal > 0 && !isFloatingCombined
+				: batteryPowerTotal < 0 && !isFloatingCombined
+		) {
+			batteryTotalColour = batteryChargeColour;
+		} else if (batteryPowerTotal === 0) {
+			batteryTotalColour = batteryIdleColour;
+		} else {
+			batteryTotalColour = batteryColourConfig;
+		}
+
 		//Set Inverter Status Message and dot
 		let inverterStateColour = '';
 		let inverterStateMsg = '';
@@ -2202,7 +2218,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowBatColour = Utils.toHexColor(gridColour);
 				break;
 			default:
-				flowBatColour = Utils.toHexColor(batteryColour);
+				flowBatColour = Utils.toHexColor(batteryTotalColour);
 				break;
 		}
 
@@ -2214,7 +2230,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowColour = Utils.toHexColor(solarColour);
 				break;
 			case batteryPercentage >= Utils.toNum(config.load?.path_threshold, 0):
-				flowColour = Utils.toHexColor(batteryColour);
+				flowColour = Utils.toHexColor(batteryTotalColour);
 				break;
 			case gridPercentage >= Utils.toNum(config.load?.path_threshold, 0):
 				flowColour = Utils.toHexColor(gridColour);
@@ -2230,7 +2246,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowInvColour = Utils.toHexColor(solarColour);
 				break;
 			case batteryPercentage >= Utils.toNum(config.load?.path_threshold, 0):
-				flowInvColour = Utils.toHexColor(batteryColour);
+				flowInvColour = Utils.toHexColor(batteryTotalColour);
 				break;
 			case gridPercentage >= Utils.toNum(config.load?.path_threshold, 0):
 				flowInvColour = Utils.toHexColor(gridColour);
@@ -2550,6 +2566,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 			load2Colour,
 			batteryColour,
 			battery2Colour,
+			batteryTotalColour,
 			gridColour,
 			isFloating,
 			isFloating2,
