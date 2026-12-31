@@ -194,6 +194,7 @@
     "energy_cost_decimals": "Energy Cost Decimals",
     "show_remaining_energy": "Show Remaining Energy",
     "path_threshold": "Path Threshold",
+    "idle_threshold": "Idle Threshold (W)",
     "label_daily_grid_buy": "Daily Grid Buy Label",
     "label_daily_grid_sell": "Daily Grid Sell Label",
     "invert_flow": "Invert Flow",

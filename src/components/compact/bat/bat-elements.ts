@@ -27,6 +27,8 @@ export const renderBatteryElements = (
 		decimalPlaces,
 		batteryPower,
 		battery2Power,
+		batteryFlowPower,
+		battery2FlowPower,
 		isFloating,
 		isFloating2,
 		batteryShutdown,
@@ -532,7 +534,7 @@ export const renderBatteryElements = (
 						377.5,
 						compactMode && batteryCount === 2,
 						`${largeFont !== true ? 'st14' : 'st4'} left-align`,
-						data.batteryEnergy === 0 || isFloating || batteryPower === 0
+						data.batteryEnergy === 0 || isFloating || batteryFlowPower === 0
 							? 'transparent'
 							: batteryColour,
 						data.batteryDuration,
@@ -546,8 +548,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow === true
-								? batteryPower >= 0
-								: batteryPower <= 0) ||
+								? batteryFlowPower >= 0
+								: batteryFlowPower <= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -562,8 +564,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow === true
-								? batteryPower <= 0
-								: batteryPower >= 0) ||
+								? batteryFlowPower <= 0
+								: batteryFlowPower >= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -699,7 +701,7 @@ export const renderBatteryElements = (
 						377.5,
 						true,
 						`${largeFont !== true ? 'st14' : 'st4'} right-align`,
-						data.batteryEnergy === 0 || isFloating || batteryPower === 0
+						data.batteryEnergy === 0 || isFloating || batteryFlowPower === 0
 							? 'transparent'
 							: batteryColour,
 						data.batteryDuration,
@@ -712,8 +714,8 @@ export const renderBatteryElements = (
 						'st3 right-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow
-								? batteryPower >= 0
-								: batteryPower <= 0) ||
+								? batteryFlowPower >= 0
+								: batteryFlowPower <= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -727,8 +729,8 @@ export const renderBatteryElements = (
 						'st3 right-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow === true
-								? batteryPower <= 0
-								: batteryPower >= 0) ||
+								? batteryFlowPower <= 0
+								: batteryFlowPower >= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -862,7 +864,7 @@ export const renderBatteryElements = (
 						377.5,
 						true,
 						`${largeFont !== true ? 'st14' : 'st4'} left-align`,
-						data.battery2Energy === 0 || isFloating2 || battery2Power === 0
+						data.battery2Energy === 0 || isFloating2 || battery2FlowPower === 0
 							? 'transparent'
 							: battery2Colour,
 						data.batteryDuration2,
@@ -875,8 +877,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.battery2Energy === 0 ||
 							(config.battery2.invert_flow === true
-								? battery2Power >= 0
-								: battery2Power <= 0) ||
+								? battery2FlowPower >= 0
+								: battery2FlowPower <= 0) ||
 							isFloating2
 							? 'transparent'
 							: battery2Colour,
@@ -890,8 +892,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.battery2Energy === 0 ||
 							(config.battery2.invert_flow === true
-								? battery2Power <= 0
-								: battery2Power >= 0) ||
+								? battery2FlowPower <= 0
+								: battery2FlowPower >= 0) ||
 							isFloating2
 							? 'transparent'
 							: battery2Colour,
@@ -1021,7 +1023,7 @@ export const renderBatteryElements = (
 						377.5,
 						true,
 						`${largeFont !== true ? 'st14' : 'st4'} right-align`,
-						data.batteryEnergy === 0 || isFloating || batteryPower === 0
+						data.batteryEnergy === 0 || isFloating || batteryFlowPower === 0
 							? 'transparent'
 							: batteryColour,
 						data.batteryDuration,
@@ -1034,8 +1036,8 @@ export const renderBatteryElements = (
 						'st3 right-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow === true
-								? batteryPower >= 0
-								: batteryPower <= 0) ||
+								? batteryFlowPower >= 0
+								: batteryFlowPower <= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -1050,8 +1052,8 @@ export const renderBatteryElements = (
 						'st3 right-align',
 						data.batteryEnergy === 0 ||
 							(config.battery.invert_flow === true
-								? batteryPower <= 0
-								: batteryPower >= 0) ||
+								? batteryFlowPower <= 0
+								: batteryFlowPower >= 0) ||
 							isFloating
 							? 'transparent'
 							: batteryColour,
@@ -1211,7 +1213,7 @@ export const renderBatteryElements = (
 						377.5,
 						true,
 						`${largeFont !== true ? 'st14' : 'st4'} left-align`,
-						data.battery2Energy === 0 || isFloating2 || battery2Power === 0
+						data.battery2Energy === 0 || isFloating2 || battery2FlowPower === 0
 							? 'transparent'
 							: battery2Colour,
 						data.batteryDuration2,
@@ -1224,8 +1226,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.battery2Energy === 0 ||
 							(config.battery2.invert_flow === true
-								? battery2Power >= 0
-								: battery2Power <= 0) ||
+								? battery2FlowPower >= 0
+								: battery2FlowPower <= 0) ||
 							isFloating2
 							? 'transparent'
 							: battery2Colour,
@@ -1239,8 +1241,8 @@ export const renderBatteryElements = (
 						'st3 left-align',
 						data.battery2Energy === 0 ||
 							(config.battery2.invert_flow === true
-								? battery2Power <= 0
-								: battery2Power >= 0) ||
+								? battery2FlowPower <= 0
+								: battery2FlowPower >= 0) ||
 							isFloating2
 							? 'transparent'
 							: battery2Colour,
@@ -1377,7 +1379,7 @@ export const renderBatteryElements = (
 							2 + data.batLineWidth + Math.max(data.minLineWidth - 2, 0),
 							8,
 						),
-						data.batteryPowerTotal < 0 || data.batteryPowerTotal === 0
+						data.batteryFlowPowerTotal < 0 || data.batteryFlowPowerTotal === 0
 							? 'transparent'
 							: batteryTotalColour,
 						data.durationCur['battery'],
@@ -1391,7 +1393,7 @@ export const renderBatteryElements = (
 							2 + data.batLineWidth + Math.max(data.minLineWidth - 2, 0),
 							8,
 						),
-						data.batteryPowerTotal >= 0
+						data.batteryFlowPowerTotal >= 0
 							? 'transparent'
 							: `${config.battery.dynamic_colour ? data.flowBatColour : batteryTotalColour}`,
 						data.durationCur['battery'],

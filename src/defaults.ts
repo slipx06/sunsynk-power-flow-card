@@ -45,6 +45,7 @@ export default {
 		dynamic_colour: true,
 		linear_gradient: true,
 		animate: true,
+		idle_threshold: 0,
 		path_threshold: 100,
 		navigate: '',
 		invert_flow: false,

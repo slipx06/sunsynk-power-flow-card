@@ -103,6 +103,7 @@ export interface sunsynkPowerFlowCardConfig extends LovelaceCardConfig {
 		dynamic_colour: boolean;
 		linear_gradient: boolean;
 		animate: boolean;
+		idle_threshold?: number;
 		path_threshold: number;
 		navigate: string;
 		invert_flow: boolean;
@@ -413,6 +414,9 @@ export interface DataDto {
 	batteryPower;
 	battery2Power;
 	batteryPowerTotal;
+	batteryFlowPower;
+	battery2FlowPower;
+	batteryFlowPowerTotal;
 	batteryDuration;
 	batteryDuration2;
 	batteryCapacity;
