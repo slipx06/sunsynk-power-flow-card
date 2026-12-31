@@ -147,6 +147,8 @@ export class SunSynkCardEditor
 		off_threshold: 'Below this power value the path is considered off/idle.',
 		path_threshold:
 			'The colour of the path will change to the source colour if the percentage supply by a single source equals or exceeds this value.',
+		idle_threshold:
+			'At or below this power (W) the battery is shown as idle. The measured power is still displayed.',
 		max_power: 'Optional cap used for scaling and progress calculations.',
 		title_size: "CSS font-size for title, e.g. '1.2em' or '18px'.",
 		card_height:
@@ -243,6 +245,9 @@ export class SunSynkCardEditor
 		// Must come before the generic *_colour rule; match both 'dynamic_colour' and '*_dynamic_colour'
 		if (SunSynkCardEditor.PATTERN_DYNAMIC_COLOUR.test(name))
 			return 'Change colour dynamically based on power level.';
+		// Must come before the generic *_colour rule
+		if (name === 'idle_colour')
+			return 'Colour used when the battery is idle (see idle_threshold).';
 		if (SunSynkCardEditor.PATTERN_ANY_COLOUR.test(name))
 			return 'Primary colour for this element.';
 		if (SunSynkCardEditor.PATTERN_OFF_COLOUR.test(name))
@@ -471,11 +476,11 @@ export class SunSynkCardEditor
 		);
 		copy.battery = this._convertSectionColours(
 			c.battery as Record<string, unknown>,
-			['colour', 'charge_colour'],
+			['colour', 'charge_colour', 'idle_colour'],
 		);
 		copy.battery2 = this._convertSectionColours(
 			c.battery2 as Record<string, unknown>,
-			['colour', 'charge_colour'],
+			['colour', 'charge_colour', 'idle_colour'],
 		);
 		copy.load = this._convertSectionColours(c.load as Record<string, unknown>, [
 			'colour',
@@ -733,6 +738,10 @@ export class SunSynkCardEditor
 												{ name: 'animation_speed', selector: { number: {} } },
 												{ name: 'max_power', selector: { number: {} } },
 												{ name: 'path_threshold', selector: { number: {} } },
+												{
+													name: 'idle_threshold',
+													selector: { number: { min: 0, mode: 'box' } },
+												},
 												{ name: 'label_daily_chrg', selector: { text: {} } },
 												{ name: 'label_daily_dischrg', selector: { text: {} } },
 											],
@@ -787,6 +796,10 @@ export class SunSynkCardEditor
 														{ name: 'colour', selector: { color_rgb: {} } },
 														{
 															name: 'charge_colour',
+															selector: { color_rgb: {} },
+														},
+														{
+															name: 'idle_colour',
 															selector: { color_rgb: {} },
 														},
 														{
@@ -898,6 +911,10 @@ export class SunSynkCardEditor
 																	},
 																	{
 																		name: 'charge_colour',
+																		selector: { color_rgb: {} },
+																	},
+																	{
+																		name: 'idle_colour',
 																		selector: { color_rgb: {} },
 																	},
 																	{
@@ -2003,7 +2020,7 @@ export class SunSynkCardEditor
 			case 'three_phase': {
 				const on = Boolean(
 					cfg?.inverter &&
-						(cfg.inverter as Record<string, unknown>).three_phase,
+					(cfg.inverter as Record<string, unknown>).three_phase,
 				);
 				const v = on ? '3P' : '1P';
 				return `${base} (${v})`;

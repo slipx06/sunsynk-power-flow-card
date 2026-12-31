@@ -90,6 +90,7 @@ export interface sunsynkPowerFlowCardConfig extends LovelaceCardConfig {
 		invert_power: boolean;
 		colour: string;
 		charge_colour: string;
+		idle_colour?: string;
 		show_daily: boolean;
 		animation_speed: number;
 		max_power: any;
@@ -102,6 +103,7 @@ export interface sunsynkPowerFlowCardConfig extends LovelaceCardConfig {
 		dynamic_colour: boolean;
 		linear_gradient: boolean;
 		animate: boolean;
+		idle_threshold?: number;
 		path_threshold: number;
 		navigate: string;
 		invert_flow: boolean;
@@ -118,6 +120,7 @@ export interface sunsynkPowerFlowCardConfig extends LovelaceCardConfig {
 		invert_power: boolean;
 		colour: string;
 		charge_colour: string;
+		idle_colour?: string;
 		full_capacity: number;
 		empty_capacity: number;
 		show_absolute: boolean;
@@ -396,6 +399,7 @@ export interface DataDto {
 	load2Colour;
 	batteryColour;
 	battery2Colour;
+	batteryTotalColour;
 	gridColour;
 	isFloating;
 	isFloating2;
@@ -410,6 +414,9 @@ export interface DataDto {
 	batteryPower;
 	battery2Power;
 	batteryPowerTotal;
+	batteryFlowPower;
+	battery2FlowPower;
+	batteryFlowPowerTotal;
 	batteryDuration;
 	batteryDuration2;
 	batteryCapacity;

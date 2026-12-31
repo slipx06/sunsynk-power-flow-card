@@ -870,9 +870,15 @@ export class SunsynkPowerFlowCard extends LitElement {
 		const batteryChargeColour = this.colourConvert(
 			config.battery?.charge_colour || batteryColourConfig,
 		);
+		const batteryIdleColour = this.colourConvert(
+			config.battery?.idle_colour || batteryColourConfig,
+		);
 		const battery2ColourConfig = this.colourConvert(config.battery2?.colour);
 		const battery2ChargeColour = this.colourConvert(
 			config.battery2?.charge_colour || battery2ColourConfig,
+		);
+		const battery2IdleColour = this.colourConvert(
+			config.battery2?.idle_colour || battery2ColourConfig,
 		);
 		const batteryShowDaily = config.battery?.show_daily;
 
@@ -1577,14 +1583,27 @@ export class SunsynkPowerFlowCard extends LitElement {
 		const isFloatingCombined =
 			batteryCount === 2 ? isFloating && isFloating2 : isFloating;
 
+		// Power at or below idle_threshold counts as no flow; the displayed values stay as measured
+		const batteryIdleThreshold = Utils.toNum(config.battery?.idle_threshold, 0);
+		const batteryFlowPower =
+			Math.abs(batteryPower) <= batteryIdleThreshold ? 0 : batteryPower;
+		const battery2FlowPower =
+			Math.abs(battery2Power) <= batteryIdleThreshold ? 0 : battery2Power;
+		const batteryFlowPowerTotal =
+			batteryCount === 2
+				? batteryFlowPower + battery2FlowPower
+				: batteryFlowPower;
+
 		// Determine battery colours
 		let batteryColour: string;
 		if (
 			config.battery.invert_flow === true
-				? batteryPower > 0 && !isFloating
-				: batteryPower < 0 && !isFloating
+				? batteryFlowPower > 0 && !isFloating
+				: batteryFlowPower < 0 && !isFloating
 		) {
 			batteryColour = batteryChargeColour;
+		} else if (batteryFlowPower === 0) {
+			batteryColour = batteryIdleColour;
 		} else {
 			batteryColour = batteryColourConfig;
 		}
@@ -1592,12 +1611,30 @@ export class SunsynkPowerFlowCard extends LitElement {
 		let battery2Colour: string;
 		if (
 			config.battery2.invert_flow === true
-				? battery2Power > 0 && !isFloating2
-				: battery2Power < 0 && !isFloating2
+				? battery2FlowPower > 0 && !isFloating2
+				: battery2FlowPower < 0 && !isFloating2
 		) {
 			battery2Colour = battery2ChargeColour;
+		} else if (battery2FlowPower === 0) {
+			battery2Colour = battery2IdleColour;
 		} else {
 			battery2Colour = battery2ColourConfig;
+		}
+
+		// Shared battery path, load and inverter follow the combined battery power
+		let batteryTotalColour: string;
+		if (batteryCount !== 2) {
+			batteryTotalColour = batteryColour;
+		} else if (
+			config.battery.invert_flow === true
+				? batteryFlowPowerTotal > 0 && !isFloatingCombined
+				: batteryFlowPowerTotal < 0 && !isFloatingCombined
+		) {
+			batteryTotalColour = batteryChargeColour;
+		} else if (batteryFlowPowerTotal === 0) {
+			batteryTotalColour = batteryIdleColour;
+		} else {
+			batteryTotalColour = batteryColourConfig;
 		}
 
 		//Set Inverter Status Message and dot
@@ -2138,16 +2175,16 @@ export class SunsynkPowerFlowCard extends LitElement {
 		const pvPercentageRawBat =
 			totalPV === 0 ||
 			(config.battery.invert_flow === true
-				? batteryPowerTotal <= 0
-				: batteryPowerTotal >= 0)
+				? batteryFlowPowerTotal <= 0
+				: batteryFlowPowerTotal >= 0)
 				? 0
 				: priorityLoad === 'off' || !priorityLoad
 					? (totalPV / Math.abs(batteryPowerTotal)) * 100
 					: ((totalPV - essentialPower) / Math.abs(batteryPowerTotal)) * 100;
 		const gridPercentageRawBat =
 			(config.battery.invert_flow === true
-				? batteryPower <= 0
-				: batteryPower >= 0) || totalGridPower <= 0
+				? batteryFlowPower <= 0
+				: batteryFlowPower >= 0) || totalGridPower <= 0
 				? 0
 				: priorityLoad === 'on'
 					? totalPV - essentialPower >= Math.abs(batteryPowerTotal)
@@ -2192,7 +2229,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowBatColour = Utils.toHexColor(gridColour);
 				break;
 			default:
-				flowBatColour = Utils.toHexColor(batteryColour);
+				flowBatColour = Utils.toHexColor(batteryTotalColour);
 				break;
 		}
 
@@ -2204,7 +2241,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowColour = Utils.toHexColor(solarColour);
 				break;
 			case batteryPercentage >= Utils.toNum(config.load?.path_threshold, 0):
-				flowColour = Utils.toHexColor(batteryColour);
+				flowColour = Utils.toHexColor(batteryTotalColour);
 				break;
 			case gridPercentage >= Utils.toNum(config.load?.path_threshold, 0):
 				flowColour = Utils.toHexColor(gridColour);
@@ -2220,7 +2257,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 				flowInvColour = Utils.toHexColor(solarColour);
 				break;
 			case batteryPercentage >= Utils.toNum(config.load?.path_threshold, 0):
-				flowInvColour = Utils.toHexColor(batteryColour);
+				flowInvColour = Utils.toHexColor(batteryTotalColour);
 				break;
 			case gridPercentage >= Utils.toNum(config.load?.path_threshold, 0):
 				flowInvColour = Utils.toHexColor(gridColour);
@@ -2540,6 +2577,7 @@ export class SunsynkPowerFlowCard extends LitElement {
 			load2Colour,
 			batteryColour,
 			battery2Colour,
+			batteryTotalColour,
 			gridColour,
 			isFloating,
 			isFloating2,
@@ -2554,6 +2592,9 @@ export class SunsynkPowerFlowCard extends LitElement {
 			batteryPower,
 			battery2Power,
 			batteryPowerTotal,
+			batteryFlowPower,
+			battery2FlowPower,
+			batteryFlowPowerTotal,
 			batteryDuration,
 			batteryDuration2,
 			batteryCapacity,
